@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Долгота дня</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<meta name="description" content="Изменение долготы дня в году по заданной широте">
+		<meta name="keywords" content="">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link href="lenday.css" type="text/css" rel="stylesheet">
+		<script src="lenday.js"></script>	
+	</head>
+	<body onload="WFoot(); Adapt()">
+		<div id="main" >
+			<div id="head" class="gad-head"><a href="http://vovulinka.ru" title="На главную страницу">&#8962;</a>Продолжительность светового дня</div>
+			<div id="look">
+				<div id="choice" class="gad-choice">
+					<span id="cityField" class="gad-city"></span>
+					<label>Дата:</label>
+					<input type="date" id="dateField" class="gad-date"/>
+					<label>Широта:</label>
+					<span id="latplus" class="lat-change" onclick="AddLat()"> ▲ </span>
+					<input type="number" id="latField" onchange="this.value=checkLat(this.value)" value="56" min="-90" max="90" step="1"/>
+					<span id="latminus" class="lat-change" onclick="DropLat()"> ▼ </span>
+				</div>
+				<div id="inf" class="gad-inf">
+					<div id="inf2" class="gad-inf2" ><div id="svgmap"><svg id= "svgl" width="300" height="" viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg" version="1.1"><line id="mapline" x1="0" y1="90" x2="360" y2="90" stroke-width="2" stroke="white" /></svg></div></div><div id="inf1" class="gad-inf1"></div>
+				</div>
+			</div>
+			<div id="graf">			
+				<svg id= "svgg" width="90%" height="" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg" version="1.1">
+					<rect fill="white" width="100%" height="100%" />
+					<g id="m_grid" stroke="lightgray" stroke-width="0.5">
+					</g>
+					<g id="m_text" font-family="Verdana" font-size="4" fill="black">
+					</g>
+					<polygon id="singraf" fill="grey" stroke="grey" stroke-width="1" fill-opacity="0.5" points="" />
+					<circle id="pointgraf" cx="" cy="" r="2" stroke="green" fill="#efbd8a" />
+				</svg>
+			</div>
+			<div id="footer"></div>
+		</div>
+		<script>
+			var tmr;
+			(function() {
+				document.querySelector('#latField').addEventListener('keydown', function(e) {
+					if (e.keyCode === 13) {
+						document.getElementById('latField').blur();
+						CreateGraf();
+					}
+				});
+			})
+			();
+			document.querySelector('#latField').addEventListener('change', function (event) {  
+				CreateGraf();
+			}); 
+			document.querySelector('#dateField').addEventListener('change', function (event) {  
+				GetInfo();
+			}); 
+			
+			document.querySelector('#latplus').addEventListener('touchstart', function (event) {  
+				tmr = setInterval(AddLat,100);
+			}); 
+			document.querySelector('#latplus').addEventListener('touchend', function (event) {  
+				clearInterval(tmr);
+			}); 
+			
+			document.querySelector('#latminus').addEventListener('touchstart', function (event) {  
+				tmr = setInterval(DropLat,100);
+			}); 
+			document.querySelector('#latminus').addEventListener('touchend', function (event) {  
+				clearInterval(tmr);
+			}); 
+			
+			document.getElementById('dateField').valueAsDate = new Date();	
+			
+		</script>
+		
+	</body>
+</html>		
